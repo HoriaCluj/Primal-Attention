@@ -56,21 +56,51 @@ from `J_log.csv` and `W_log.csv`. "Λ < 1e-3" counts all 576 values. Epochs here
 5. W_e and W_r: Frobenius norm ends at 4.0–4.1 (η = 0.05) and 3.2 (η = 0.5); effective rank 76.6/77.5 and 74.7/75.2 of
    96. Both runs dip to an effective rank of about 54 around epoch 6, then recover.
 
-**Likely cause (a hypothesis, not yet tested): weight decay on Λ.**
+**Cause: weight decay explains part of the collapse, not all of it** (tested against the logs, see
+`figures/lambda_weight_decay.png`).
 - Λ is not used in the forward pass (`models_primal.py:85`: the output uses only `escore` and `rscore`), so the
   cross-entropy gives it no gradient. Only `η · J²` and weight decay act on it.
 - timm 0.4.12 (`add_weight_decay`) exempts only 1-D parameters and biases. Λ has shape 6 × 96, so it gets AdamW weight
   decay 0.05 at lr 1e-3 (5e-4 × 1024 / 512).
-- Decay alone shrinks Λ by about `exp(−lr · wd · 1251 steps)` ≈ 0.55 per 10 epochs. The observed factor between epochs
-  30–40 and 40–50 is 0.50 and 0.47.
-- ImageNet-1K has 10× more steps per epoch than ImageNet-100. That fits a full collapse here and a partial one there.
+- Weight decay alone scales Λ by `exp(−x)` with `x = wd · steps_per_epoch · Σ lr` (1251 steps per epoch here, 123 on
+  ImageNet-100).
+- Control: the ImageNet-100 η = 0 run (J² has weight 0, so Λ gets no gradient at all) follows `exp(−x)` exactly.
+- With η > 0, Λ shrinks faster than `exp(−x)`. On ImageNet-1K there is also a cliff of 10⁻³–10⁻⁴ between epochs 62 and 68;
+  after that the decay is pure weight decay again. So the J² term actively pushes Λ to 0 as well.
 - Once Λ is small, the gradient of J² with respect to Λ is also proportional to Λ, so nothing pulls it back. The code
   also doesn't keep Λ positive (the paper requires a positive diagonal Λ).
+- J² is penalised on the head mean (`engine_primal.py:44-52`). With Λ = 0, J = −Tr(W_eᵀW_r) per head is ±0.03–0.33, but
+  the head mean is about 10⁻⁴: the heads cancel.
 
-A cheap test: rerun on ImageNet-100 with Λ excluded from weight decay, and optionally with J² penalised per head instead of
-on the head mean. Both can be done from `train_with_j_log.py` without editing the authors' code.
+Possible test: rerun on ImageNet-100 with Λ excluded from weight decay, and with J² penalised per head instead of on the
+head mean. Both can be done from `train_with_j_log.py` without editing the authors' code.
 
-Not done yet: attention spectra for these checkpoints (the paper's Figure 1 is on ImageNet-1K) and figures for these runs.
+## W_e and W_r
+
+- About 10 of the 96 columns of W_e and of W_r are strong; they are fixed by epoch 10–20, the other ~85 have equal small
+  norm (`figures/We_Wr_columns.png`).
+- The strong e- and r-columns are mostly different directions l: 2 shared at η = 0.05, 6 at η = 0.5
+  (`figures/We_Wr_dominant.png`). In an SVD, e_l and r_l would share one σ_l.
+- The output projection reads exactly these columns: column norm of W vs norm of the matching `concate_weight` column,
+  r = 1.00 (η = 0.05) and 0.92–0.96 (η = 0.5) (`figures/readout.png`).
+
+## Attention spectra
+
+[../jobs/spectra_in1k.slurm](../jobs/spectra_in1k.slurm) (1 H100, 1 h): final-epoch checkpoints and the official DeiT-S
+weights on 1,000 val images (first file of each class). Data in `spectra/*.npz`, numbers in `spectra_summary.csv`, figures
+`figures/fig1_*.png`, `per_layer_c.png`, `ranks_by_layer.png`, `primal_candidates.png`.
+- Layers 0–9: Primal.+ ≈ DeiT-S. Our DeiT-S ≈ the official weights.
+- Layer 10, the input of the Primal layer, is flatter in Primal.+: effective rank 19.0 / 17.4 vs 9.5 (our DeiT-S) and
+  11.6 (official); 90 % of c is reached at index 33–35 vs 16–19.
+- Layer 11 (K = Φq F_Xᵀ F_X Φkᵀ, rank ≤ 64): effective rank 6.6 (η = 0.05) and 4.9 (η = 0.5) vs 5.7 for DeiT-S.
+- E Λ Rᵀ (shape only, Λ ≈ 10⁻⁹) tracks K; softmax(q kᵀ / 8) on the same q, k is the most concentrated (effective rank
+  2.5–2.7).
+
+## Figures and report
+
+- `python ../in1k_plots.py` → training-log figures in `figures/`; `python ../in1k_spectra_plots.py` → spectrum figures.
+  Colour-blind-safe palette (no red/green), series also separated by line style.
+- `report/in1k_report.pdf` (source `in1k_report.tex`, `latexmk -pdf`): 16 slides with all figures.
 
 ## Files
 

@@ -1,0 +1,273 @@
+% Results of DeiT-S and Primal.+DeiT-S on ImageNet-1K. Build: latexmk -pdf in1k_report.tex
+% Figures come from ../figures (python ../../in1k_plots.py; spectra: ../../figure1_plots.py).
+\documentclass[aspectratio=169,11pt]{beamer}
+\geometry{paperwidth=20cm,paperheight=11.25cm}   % 16:9, more room than beamer's 16 x 9 cm
+\usefonttheme{serif}                 % Computer Modern Roman throughout
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[skins]{tcolorbox}
+
+% ---- colours: KU Leuven blue as the accent; blue/orange/grey only (colour-blind safe) ----
+\definecolor{kul}{HTML}{00407A}
+\definecolor{kullight}{HTML}{1D8DB0}
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{paper}{HTML}{F4F7FA}
+\definecolor{cbblue}{HTML}{0072B2}
+\definecolor{cborange}{HTML}{E69F00}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=kul}
+\setbeamercolor{frametitle}{fg=kul}
+\setbeamercolor{title}{fg=kul}
+\setbeamercolor{itemize item}{fg=kullight}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{0.25ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamerfont{framesubtitle}{size=\normalsize,shape=\itshape}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.55em}%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.9em,rightskip=0.9em]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \ifx\insertframesubtitle\empty\else{\color{muted}\usebeamerfont{framesubtitle}\insertframesubtitle\par}\fi
+  \end{beamercolorbox}%
+  \vspace{-0.35em}{\color{kul}\rule{\paperwidth}{0.6pt}}%
+}
+\setbeamertemplate{footline}{\hfill{\color{muted}\scriptsize\insertframenumber}\hspace{0.9em}\vspace{0.45em}}
+\setbeamersize{text margin left=0.9em,text margin right=0.9em}
+
+% Notes under the plots: small, muted, no box; a hairline on the left is the only marker.
+\newtcolorbox{takeaway}[1][]{enhanced,colback=white,colframe=white,borderline west={0.5pt}{0pt}{muted!35},
+  arc=0pt,left=5pt,right=0pt,top=0pt,bottom=0pt,fontupper=\scriptsize\color{muted},
+  before upper={\setbeamerfont{itemize/enumerate body}{size=\scriptsize}\setbeamercolor{itemize item}{fg=muted!60}%
+    \setbeamertemplate{itemize item}{\raisebox{0.2ex}{\tiny--}}\setlength{\leftmargini}{0.9em}%
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}},#1}
+\newcommand{\fig}[2][5.5cm]{\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{../figures/#2}\par}
+\newcommand{\src}[1]{{\color{muted}\scriptsize #1}}
+\newcommand{\be}{\textcolor{cbblue}{\rule[0.5ex]{1.4em}{1.2pt}}}       % legend chips
+\newcommand{\Lam}{\Lambda}
+
+\title{Results of DeiT and Primal Attention on ImageNet}
+\date{27 November 2026}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[kul] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+  \end{tikzpicture}
+  \vfill
+  {\color{kul}\fontsize{28}{32}\selectfont Results of DeiT and Primal Attention\\[0.15em] on ImageNet\par}
+  \vspace{0.8em}
+  {\large\color{muted} ImageNet-1K \quad$\cdot$\quad DeiT-S vs Primal.+ ($\eta = 0.05,\ 0.5$) \quad$\cdot$\quad 27 Nov 2026\par}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------------ setup + numbers
+\begin{frame}{Results}
+  \framesubtitle{300 epochs, one seed, paper recipe; Primal attention in the last layer, $s=96$}
+  \vfill
+  \begin{columns}[c,onlytextwidth]
+    \column{0.58\textwidth}
+    \large\renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}lcccc@{}}
+      \toprule
+      & Top-1 & Best & Top-5 & Paper \\
+      \midrule
+      DeiT-S                 & \textbf{79.92} & 79.95 & 94.94 & 79.8 \\
+      Primal.+ $\eta=0.05$   & \textbf{79.66} & 79.73 & 94.78 & 79.8 \\
+      Primal.+ $\eta=0.5$    & \textbf{79.65} & 79.84 & 94.86 & -- \\
+      \bottomrule
+    \end{tabular}\par
+    \src{Paper: Table 7(a) [2305-19798v2, p.10].}
+    \column{0.38\textwidth}
+    \begin{takeaway}
+      \begin{itemize}
+        \item Primal.+ $-0.27$ vs DeiT-S.
+        \item $\eta$ has no effect (79.66 vs 79.65).
+        \item $\Lambda\to 0$ in every head by epoch $\approx 65$.
+      \end{itemize}
+    \end{takeaway}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------------ accuracy
+\begin{frame}{Accuracy}
+  \fig[6.8cm]{accuracy.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item Primal.+ $+2$ at epoch 7, $-2$ at epoch 17, then $-0.2$ to $-0.8$.
+      \item $\eta=0.05$ and $0.5$ identical from epoch 20 (on ImageNet-100: $+1.2$ for $\eta=0.5$).
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+% ------------------------------------------------------------------ J and KKT
+\begin{frame}{$J\to 0$, but KKT is not satisfied}
+  \fig[6.8cm]{J_kkt.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item Loss sees the head mean $\bar J^2\approx 10^{-9}$; each head keeps $|J|\approx 0.1$--$0.2$.
+      \item Residual $=1$ from epoch 20: with $\Lambda=0$, $G_e=-W_r$, $G_r=-W_e$.
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+% ------------------------------------------------------------------ Lambda collapse
+\begin{frame}{$\Lambda$ collapses}
+  \fig[7cm]{lambda.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item All 576 values $<10^{-3}$ by epoch 65, ending at $10^{-8}$--$10^{-11}$ (ImageNet-100: 210--295 of 576).
+      \item The paper needs $\Lambda>0$ as the singular values [2305-19798v2, p.4, p.18].
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{$\Lambda$ per direction}
+  \fig[7.3cm]{lambda_heatmap.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    Small initial $|\lambda_l|$ collapse first (epoch $\approx$20), the largest by epoch 65. None recover.
+  \end{takeaway}
+\end{frame}
+
+% ------------------------------------------------------------------ weight decay test
+\begin{frame}{Is it weight decay? Partly}
+  \framesubtitle{$x=\mathrm{wd}\cdot\mathrm{steps}\cdot\sum\mathrm{lr}$; weight decay alone gives $e^{-x}$}
+  \fig[6.6cm]{lambda_weight_decay.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item $\eta=0$ (no gradient on $\Lambda$) follows $e^{-x}$ exactly. With $\eta>0$, $\Lambda$ shrinks faster.
+      \item ImageNet-1K: cliff of $10^{-3}$--$10^{-4}$ at epoch 62--68, then pure weight decay. 10$\times$ the steps of ImageNet-100.
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+% ------------------------------------------------------------------ W_e and W_r: norms
+\begin{frame}{$W_e$ and $W_r$: norm and effective rank}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.7\textwidth}
+    \fig[8.6cm]{We_Wr_norms.png}
+    \column{0.28\textwidth}
+    \begin{takeaway}
+      \begin{itemize}
+        \item $W_e$, $W_r$ move together; ratio within 5\% of 1.
+        \item Larger $\eta$: smaller norm (3.2 vs 4.1).
+        \item Effective rank 75--77 of 96.
+      \end{itemize}
+    \end{takeaway}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ W_e and W_r: coupling
+\begin{frame}{$\mathrm{Tr}(W_e^\top W_r)$ cancels across heads}
+  \fig[6.8cm]{We_Wr_coupling.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item With $\Lambda=0$, $J=-\mathrm{Tr}(W_e^\top W_r)$: per head $\pm$0.03--0.33, head mean $\approx 10^{-4}$.
+      \item Penalising the head mean [2305-19798v2, p.6] allows this; a per-head penalty would not.
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+% ------------------------------------------------------------------ W_e and W_r: per direction
+\begin{frame}{$W_e$ and $W_r$ per direction}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.7\textwidth}
+    \fig[8.6cm]{We_Wr_columns.png}
+    \column{0.28\textwidth}
+    \begin{takeaway}
+      \begin{itemize}
+        \item $\approx$10 strong columns each, fixed by epoch 10--20.
+        \item The other $\approx$85 have equal small norm.
+      \end{itemize}
+    \end{takeaway}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{$W_e$ and $W_r$ are not paired}
+  \fig[6.8cm]{We_Wr_dominant.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item Strong $e$- and $r$-directions are mostly different $l$: 2 shared at $\eta=0.05$, 6 at $\eta=0.5$.
+      \item In an SVD, $e_l$ and $r_l$ share one $\sigma_l$.
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{The output reads the strong columns}
+  \fig[6.3cm]{readout.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item $\|w_{\cdot,l}\|$ vs output weight $\|c_{\cdot,l}\|$: $r=1.00$ ($\eta=0.05$), 0.92--0.96 ($\eta=0.5$).
+      \item Used rank $\approx$10 per side; $e$ and $r$ paths equal (48/52\%).
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+% ------------------------------------------------------------------ spectra (1,000 val images, 1 per class)
+\begin{frame}{Attention spectra}
+  \framesubtitle{Normalised cumulative singular values $c$; 1{,}000 val images, mean $\pm$ std over layers, images, heads}
+  \fig[3.85cm]{fig1_primal_eta0.05_seed0.png}
+  \vspace{0.2em}
+  \fig[3.85cm]{fig1_primal_eta0.5_seed0.png}
+\end{frame}
+
+\begin{frame}{Spectrum per layer}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.74\textwidth}
+    \fig[8.6cm]{per_layer_c.png}
+    \column{0.24\textwidth}
+    \begin{takeaway}
+      \begin{itemize}
+        \item Layers 0--9: Primal.+ $\approx$ DeiT-S.
+        \item Layer 10 (feeds the Primal layer): flatter. 90\% of $c$ at index 33--35 vs 16--19.
+        \item Our DeiT-S $\approx$ official weights.
+      \end{itemize}
+    \end{takeaway}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Rank by layer}
+  \fig[6.6cm]{ranks_by_layer.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item Effective rank, layer 10: 19.0 / 17.4 (Primal.+) vs 9.5 / 11.6 (DeiT-S, ours / official).
+      \item Layer 11: 6.6 ($\eta=0.05$), 4.9 ($\eta=0.5$) vs 5.7 (DeiT-S). Rank of $K$ is at most 64 (head dim).
+      \item Layer 1 stable rank differs a lot between runs, but std is 16--38.
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{Primal layer: kernel candidates}
+  \vspace{-0.4em}
+  {\scriptsize\color{muted}\setlength{\parskip}{0.1em}
+    \textit{Open questions}\par
+    1.\ Is the KSVD term doing anything after epoch 65? $\Lambda=0$, KKT residual 1, $\bar J=0$ only by head cancellation.\par
+    2.\ Why does $\eta$ help on ImageNet-100 ($+1.2$) but not on ImageNet-1K ($0.0$)? $\Lambda$ lives only in the first $\approx$60 epochs.\par
+    3.\ An SVD, or two rank-10 feature banks? Strong $e$- and $r$-directions differ; should a rank schedule use column norms, not $\Lambda$?\par}
+  \vspace{0.6em}
+  \fig[5.9cm]{primal_candidates.png}
+  \vspace{0.3em}
+  \begin{takeaway}
+    \begin{itemize}
+      \item $E\Lambda R^\top$ ($\Lambda\approx10^{-9}$, shape only) tracks $K$: effective rank 5.8 vs 6.6 ($\eta=0.05$), 4.7 vs 4.9 ($\eta=0.5$).
+      \item $\mathrm{softmax}(qk^\top/8)$ on the same $q,k$ is the most concentrated: effective rank 2.5--2.7.
+    \end{itemize}
+  \end{takeaway}
+\end{frame}
+
+\end{document}
