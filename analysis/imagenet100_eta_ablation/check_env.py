@@ -4,7 +4,7 @@ Exercises what main_combo.py uses, short of a full training run: model construct
 transforms on a real image, Mixup, timm's optimizer, scheduler and loss scaler, and one forward/backward
 pass with the KSVD loss. Run it after building an environment, locally or on wICE:
 
-    <env>/bin/python analysis/imagenet_eta_ablation/check_env.py [--data <imagenet-100 folder>] [--checkpoint <file>]
+    <env>/bin/python analysis/imagenet100_eta_ablation/check_env.py [--data <imagenet-100 folder>] [--checkpoint <file>]
 """
 import argparse
 import glob

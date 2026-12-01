@@ -1,6 +1,6 @@
 """Figures for the ImageNet-1K runs (DeiT-S, Primal.+ at eta = 0.05 and 0.5) from the training logs only (CPU, seconds).
 
-    python in1k_plots.py [--in1k results_in1k] [--in100 results/raw_logs] [--out results_in1k/figures]
+    python in1k_plots.py [--in1k results] [--in100 ../imagenet100_eta_ablation/results/raw_logs] [--out results/figures]
 
 Reads log.txt, J_log.csv, W_log.csv and W_dirs.csv(.gz) per run (columns: see train_with_j_log.py). Colour-blind safe:
 blue / orange / grey only (no red with green), and every series also has its own line style.
@@ -362,9 +362,9 @@ def fig_readout(data, out):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--in1k", default=os.path.join(HERE, "results_in1k"))
-    p.add_argument("--in100", default=os.path.join(HERE, "results", "raw_logs"))
-    p.add_argument("--out", default=os.path.join(HERE, "results_in1k", "figures"))
+    p.add_argument("--in1k", default=os.path.join(HERE, "results"))
+    p.add_argument("--in100", default=os.path.join(HERE, "..", "imagenet100_eta_ablation", "results", "raw_logs"))
+    p.add_argument("--out", default=os.path.join(HERE, "results", "figures"))
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     data = {}

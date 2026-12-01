@@ -1,7 +1,7 @@
 """Figures and summary table from figure1_spectra.py outputs (CPU, seconds; needs only numpy and matplotlib).
 
-    python figure1_plots.py --spectra <dir with *.npz> --out analysis/imagenet_eta_ablation \
-        [--logs analysis/imagenet_eta_ablation/results/raw_logs] [--curve c]
+    python figure1_plots.py --spectra <dir with *.npz> --out analysis/imagenet100_eta_ablation \
+        [--logs analysis/imagenet100_eta_ablation/results/raw_logs] [--curve c]
     python figure1_plots.py --logs <raw_logs> --out <dir>      # training curves only, no spectra needed
 
 Writes, under --out:

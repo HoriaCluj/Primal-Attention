@@ -12,7 +12,7 @@ everything else.
 | Credit account | `intro_vsc39859` (about 2,000,000 credits at the start) |
 | `$VSC_DATA` | `/data/leuven/398/vsc39859` (code in `PrimalAttention/`, conda in `miniconda3/`, env in `envs/primal-cv`) |
 | `$VSC_SCRATCH` | dataset in `imagenet-100/`, smoke subset in `imagenet_smoke/`, runs in `primal_fig1/runs/` |
-| Job scripts | `$VSC_DATA/PrimalAttention/analysis/imagenet_eta_ablation/jobs` (submit from this folder) |
+| Job scripts | `$VSC_DATA/PrimalAttention/analysis/imagenet100_eta_ablation/jobs` (submit from this folder) |
 | Check jobs | `squeue -M wice -u vsc39859` (PD = waiting, R = running; no line = finished) |
 | Cancel a job | `scancel -M wice <jobid>` |
 
@@ -65,7 +65,7 @@ credit limit (send it to Claude).
 
 ```bash
 cd /home/horia/PrimalAttention
-bash analysis/imagenet_eta_ablation/local_test.sh 2>&1 | tee data/local_test.log
+bash analysis/imagenet100_eta_ablation/local_test.sh 2>&1 | tee data/local_test.log
 ```
 
 **Success:** five `ok` lines (steps A to E), then `J_log.csv has 24 rows` for `primal_eta0.05` and 12 rows each for `primal_eta0` and
@@ -140,7 +140,7 @@ rm Miniconda3-latest-Linux-x86_64.sh
 ### 7. Smoke subset and environment
 
 ```bash
-cd $VSC_DATA/PrimalAttention/analysis/imagenet_eta_ablation/jobs
+cd $VSC_DATA/PrimalAttention/analysis/imagenet100_eta_ablation/jobs
 bash make_smoke_subset.sh     # expect: classes: 100 train, 100 val | images: 13000 train, 1000 val
 bash env_setup.sh
 ```
@@ -220,7 +220,7 @@ Expect about 900,000: the full 6 h requested. Because wICE charges for time **us
 ### 13. Sanity run, η = 0.05
 
 ```bash
-cd $VSC_DATA/PrimalAttention/analysis/imagenet_eta_ablation/jobs
+cd $VSC_DATA/PrimalAttention/analysis/imagenet100_eta_ablation/jobs
 ETAS="0.05" N_JOBS=1 bash submit_chain.sh            # dry run
 ETAS="0.05" N_JOBS=1 SUBMIT=1 bash submit_chain.sh   # submit
 ```
@@ -260,7 +260,7 @@ Recopy the code (step 5) before step 16.
 ### 16. Spectra job (1 H100, about 37,500 credits per hour, expected under 1 h)
 
 ```bash
-cd $VSC_DATA/PrimalAttention/analysis/imagenet_eta_ablation/jobs
+cd $VSC_DATA/PrimalAttention/analysis/imagenet100_eta_ablation/jobs
 sam-quote spectra.slurm
 sbatch --export=ALL spectra.slurm
 ```
@@ -279,11 +279,11 @@ per run, a printed summary with `"primal_escore_max_rel_err"` below 1e-4 and `"t
 ```bash
 cd /home/horia/PrimalAttention
 rsync -av vsc39859@login.hpc.kuleuven.be:/data/leuven/398/vsc39859/primal_fig1/spectra/ data/primal_fig1/spectra/
-uv run --no-project --python 3.10 --with matplotlib --with numpy python analysis/imagenet_eta_ablation/figure1_plots.py \
-    --spectra data/primal_fig1/spectra --out analysis/imagenet_eta_ablation --logs analysis/imagenet_eta_ablation/results/raw_logs
+uv run --no-project --python 3.10 --with matplotlib --with numpy python analysis/imagenet100_eta_ablation/figure1_plots.py \
+    --spectra data/primal_fig1/spectra --out analysis/imagenet100_eta_ablation --logs analysis/imagenet100_eta_ablation/results/raw_logs
 ```
 
-This writes `figures/` and `results/spectra_summary.csv` inside `analysis/imagenet_eta_ablation/`, ready to commit.
+This writes `figures/` and `results/spectra_summary.csv` inside `analysis/imagenet100_eta_ablation/`, ready to commit.
 
 
 ### 18. Report (Claude)

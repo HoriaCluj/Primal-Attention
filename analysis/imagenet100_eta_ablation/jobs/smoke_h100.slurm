@@ -3,7 +3,7 @@
 # the main credits. One H100 on gpu_h100 for 1 hour (wICE has no H100 debug partition).
 # About 37,500 credits (1 H100 + 16 Genoa cores, the documented maximum per H100).
 #
-#   cd analysis/imagenet_eta_ablation/jobs && sbatch --export=ALL smoke_h100.slurm
+#   cd analysis/imagenet100_eta_ablation/jobs && sbatch --export=ALL smoke_h100.slurm
 #
 #SBATCH --clusters=wice
 #SBATCH --partition=gpu_h100

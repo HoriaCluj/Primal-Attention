@@ -7,7 +7,7 @@
 # 936 credits for 90 s). Smoke test: about 0.2-0.24 s/step, so a run is expected to take about 3-3.7 h;
 # --time=6h is a safety limit, not a cost.
 #
-#   cd analysis/imagenet_eta_ablation/jobs && sbatch --export=ALL,ETA=0.05,SEED=0 train_primal.slurm
+#   cd analysis/imagenet100_eta_ablation/jobs && sbatch --export=ALL,ETA=0.05,SEED=0 train_primal.slurm
 #
 #SBATCH --clusters=wice
 #SBATCH --partition=gpu_h100

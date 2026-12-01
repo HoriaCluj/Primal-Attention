@@ -3,7 +3,7 @@
 # images (the first 10 files of each class), then the figures. Evaluation only, 1 H100: about 37,500 credits
 # per hour, charged for time used; expected well under 1 h (about 7 min per model on a laptop CPU).
 #
-#   cd analysis/imagenet_eta_ablation/jobs && sbatch --export=ALL spectra.slurm
+#   cd analysis/imagenet100_eta_ablation/jobs && sbatch --export=ALL spectra.slurm
 # SVD_DEVICE=cpu (sbatch --export=ALL,SVD_DEVICE=cpu ...) runs the SVDs on the CPU cores instead of the GPU.
 # Runs whose .npz already exists are skipped, so a resubmitted job continues where the last one stopped.
 #
@@ -23,7 +23,7 @@ source "${SLURM_SUBMIT_DIR}/common.sh"
 activate_env
 require_data "$DATA_DIR"
 
-HERE="$REPO_DIR/analysis/imagenet_eta_ablation"
+HERE="$REPO_DIR/analysis/imagenet100_eta_ablation"
 SPECTRA_OUT="$WORK_DIR/spectra"
 mkdir -p "$SPECTRA_OUT"
 for run in "$RUNS_DIR"/primal_eta*_seed* "$RUNS_DIR"/deit_seed*; do

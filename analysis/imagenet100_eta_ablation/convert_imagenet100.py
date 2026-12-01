@@ -14,7 +14,7 @@ Safe to re-run: files already written with the right size are skipped. Each file
 temporary name first and renamed, so an interrupted run never leaves a half-written image.
 
 Needs only pyarrow:
-    uv run --with pyarrow python analysis/imagenet_eta_ablation/convert_imagenet100.py \
+    uv run --with pyarrow python analysis/imagenet100_eta_ablation/convert_imagenet100.py \
         --parquet_dir data/data --out data/imagenet-100
 """
 import argparse

@@ -14,7 +14,8 @@ actually changes: accuracy, the spectrum, and whether the KSVD optimality condit
 
 | Folder | Status | Setting |
 |---|---|---|
-| [imagenet_eta_ablation/](imagenet_eta_ablation/) | finished. Report: [REPORT.md](imagenet_eta_ablation/REPORT.md) | Primal.+DeiT-Small/16 on ImageNet-100, η ∈ {0, 0.05, 0.5}, plus a DeiT-Small/16 baseline, 300 epochs each on 4× H100 (VSC wICE cluster) |
+| [imagenet100_eta_ablation/](imagenet100_eta_ablation/) | finished. Report: [REPORT.md](imagenet100_eta_ablation/REPORT.md) | Primal.+DeiT-Small/16 on ImageNet-100, η ∈ {0, 0.05, 0.5}, plus a DeiT-Small/16 baseline, 300 epochs each on 4× H100 (VSC wICE cluster) |
+| [imagenet1k_eta_ablation/](imagenet1k_eta_ablation/) | finished. Report: [results/README.md](imagenet1k_eta_ablation/results/README.md) | Primal.+DeiT-Small/16 on ImageNet-1K, η ∈ {0.05, 0.5}, plus a DeiT-Small/16 baseline, 300 epochs each on 4× H100. Uses the shared code and `jobs/common.sh` in `imagenet100_eta_ablation/` |
 | [timeseries_eta_ablation/](timeseries_eta_ablation/) | finished | Primal.+Trans. on UWaveGestureLibrary, η ∈ {0, 0.1, 0.2, 0.5} × 3 seeds. Report: [REPORT.md](timeseries_eta_ablation/REPORT.md) |
 
 ## ImageNet-100 results
@@ -40,7 +41,7 @@ Top-1 accuracy on the 5,000 validation images:
   below 10⁻³, and the KKT residual stays at about 1 rather than approaching 0. So the KSVD objective is driven to zero
   without reaching a stationary point of KSVD. The time-series experiment showed the same pattern.
 
-![Training curves](imagenet_eta_ablation/figures/training_curves.png)
+![Training curves](imagenet100_eta_ablation/figures/training_curves.png)
 
 *Left: test top-1 per epoch. Middle: mean |J| per head on 32 fixed validation images. Right: KKT residual
 `(‖G_e‖² + ‖G_r‖²) / (‖W_e‖² + ‖W_r‖²)`. Single seed per curve.*
@@ -51,7 +52,7 @@ Top-1 accuracy on the 5,000 validation images:
   η grows (effective rank 3.9 → 4.5 → 5.0). The sharpness comes from the kernel form itself: a softmax built from the
   same layer's q and k is *flatter* than DeiT's. The softmax layers 0–10 show no consistent η effect.
 
-![Per-layer spectra](imagenet_eta_ablation/figures/per_layer_c.png)
+![Per-layer spectra](imagenet100_eta_ablation/figures/per_layer_c.png)
 
 *Normalized cumulative singular value per layer (mean over 1,000 validation images and 6 heads, ± std shaded). Layer 11 of
 the Primal.+ models is the Primal kernel.*
@@ -59,13 +60,13 @@ the Primal.+ models is the Primal kernel.*
 **Caveats:** one seed per setting (seed-to-seed spread on ImageNet-100 is typically a few tenths of a point), ImageNet-100
 rather than the ImageNet-1K of the paper's Figure 1, and final-epoch checkpoints throughout.
 
-## What is in `imagenet_eta_ablation/`
+## What is in `imagenet100_eta_ablation/`
 
 | File | Purpose |
 |---|---|
-| [PLAN.md](imagenet_eta_ablation/PLAN.md) | Experimental design, measurement protocol, deviations from the paper, compute budget |
-| [RECON_REPORT.md](imagenet_eta_ablation/RECON_REPORT.md) | What the paper states versus what the code does, with file and line references |
-| [RUNBOOK.md](imagenet_eta_ablation/RUNBOOK.md) | Step-by-step commands for the cluster, with the progress log (job IDs, costs) |
+| [PLAN.md](imagenet100_eta_ablation/PLAN.md) | Experimental design, measurement protocol, deviations from the paper, compute budget |
+| [RECON_REPORT.md](imagenet100_eta_ablation/RECON_REPORT.md) | What the paper states versus what the code does, with file and line references |
+| [RUNBOOK.md](imagenet100_eta_ablation/RUNBOOK.md) | Step-by-step commands for the cluster, with the progress log (job IDs, costs) |
 | `train_with_j_log.py` | Wraps the authors' training script unchanged and logs per-head `J`, KKT residuals and Λ every epoch |
 | `check_j_logger.py` | Checks those diagnostics against the repository's own `J` and against autograd |
 | `figure1_spectra.py`, `figure1_plots.py` | Float64 singular-value spectra of every attention matrix (four candidate matrices for the Primal layer), and the figures |

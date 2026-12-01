@@ -23,7 +23,7 @@ Top-1 (%) during training:
 - All three runs land within 0.15 points of the paper's 79.8 %. Unlike the paper (where Primal.+ equals DeiT-S), both
   Primal.+ runs end 0.27 points below DeiT-S. With one seed this is within typical run-to-run noise.
 - **η makes no difference on ImageNet-1K** (79.66 vs 79.65 final). This differs from ImageNet-100, where accuracy rose
-  with η (74.0 → 75.1, see [../REPORT.md](../REPORT.md)). There is no full η = 0 run on ImageNet-1K, so we can't say
+  with η (74.0 → 75.1, see [ImageNet-100 REPORT.md](../../imagenet100_eta_ablation/REPORT.md)). There is no full η = 0 run on ImageNet-1K, so we can't say
   whether the regularizer helps at all here.
 - Primal is ahead of DeiT for the first ~10 epochs (e.g. 14.15 vs 12.08 at epoch 7 for η = 0.5), then falls behind from
   about epoch 20 and stays 0.2–0.8 points behind.
@@ -112,7 +112,7 @@ Each run folder has:
   - `W_log.csv`: per epoch and head: ‖W_e‖, ‖W_r‖, Tr(W_eᵀW_r), cosine, effective ranks.
   - `W_dirs.csv.gz` (gzipped, 18 MB unpacked): per epoch, head and direction: |λ_l|, column norms of W_e and W_r, and the
     norms of the `concate_weight` columns that read e_l and r_l.
-  - Column definitions are in the docstring of [../train_with_j_log.py](../train_with_j_log.py). Epoch −1 is before
+  - Column definitions are in the docstring of [train_with_j_log.py](../../imagenet100_eta_ablation/train_with_j_log.py). Epoch −1 is before
     training.
 
 Checkpoints (`checkpoint.pth` = epoch 299 and `best_checkpoint.pth`, about 350 MB each) are not in git. They are on wICE in

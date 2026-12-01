@@ -30,5 +30,5 @@ print("torch", torch.__version__, "| torchvision", torchvision.__version__, "| t
 print("CUDA build", torch.version.cuda, "| H100 support (sm_90):", "sm_90" in torch.cuda.get_arch_list(),
       "| GPU visible:", torch.cuda.is_available())
 EOF
-python "$REPO_DIR/analysis/imagenet_eta_ablation/check_env.py" --data "$SMOKE_DATA" || \
+python "$REPO_DIR/analysis/imagenet100_eta_ablation/check_env.py" --data "$SMOKE_DATA" || \
     echo "check_env.py needs the smoke subset: run make_smoke_subset.sh, then rerun this check."

@@ -4,9 +4,9 @@
 # limit. Jobs that start after the run has finished exit immediately (and cost almost nothing).
 #
 # Prints the sbatch commands only, unless SUBMIT=1 is set:
-#   cd analysis/imagenet_eta_ablation/jobs && ETAS="0.05" N_JOBS=2 bash submit_chain.sh            # dry run (default)
-#   cd analysis/imagenet_eta_ablation/jobs && ETAS="0.05" N_JOBS=2 SUBMIT=1 bash submit_chain.sh   # submit S2
-#   cd analysis/imagenet_eta_ablation/jobs && ETAS="0 0.5" N_JOBS=2 SUBMIT=1 bash submit_chain.sh  # S3, after S2 passes
+#   cd analysis/imagenet100_eta_ablation/jobs && ETAS="0.05" N_JOBS=2 bash submit_chain.sh            # dry run (default)
+#   cd analysis/imagenet100_eta_ablation/jobs && ETAS="0.05" N_JOBS=2 SUBMIT=1 bash submit_chain.sh   # submit S2
+#   cd analysis/imagenet100_eta_ablation/jobs && ETAS="0 0.5" N_JOBS=2 SUBMIT=1 bash submit_chain.sh  # S3, after S2 passes
 #
 # Choose N_JOBS from the smoke test: ceil(estimated wall hours / --time hours in train_primal.slurm) + 1 spare.
 set -euo pipefail

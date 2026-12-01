@@ -1,18 +1,20 @@
 """Spectrum figures for the ImageNet-1K runs, drawn with figure1_plots.py's functions (same layouts as ImageNet-100).
 
-    python in1k_spectra_plots.py [--spectra results_in1k/spectra] [--out results_in1k]
+    python in1k_spectra_plots.py [--spectra results/spectra] [--out results]
 
 Only the styling differs: colour-blind-safe colours (blue / orange / purple / grey, no green), a line style per series,
 Computer Modern fonts, and the official DeiT-S weights (if their .npz exists) as an extra reference.
 """
 import argparse
 import os
-
-import figure1_plots as f
-import matplotlib.pyplot as plt
-from matplotlib.figure import Figure
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "imagenet100_eta_ablation"))   # figure1_plots.py is shared
+import figure1_plots as f  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.figure import Figure  # noqa: E402
+
 BLUE, ORANGE, PURPLE, GREY = "#0072B2", "#E69F00", "#7B5EA7", "#555555"
 f.ETA_COLORS = [BLUE, ORANGE]
 f.DEIT_STYLE = {"color": GREY, "linestyle": "--"}
@@ -23,8 +25,8 @@ f.CANDIDATES = [("K_full", "K = Φq F_Xᵀ F_X Φkᵀ", BLUE, "-"), ("E_L_Rt", "
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--spectra", default=os.path.join(HERE, "results_in1k", "spectra"))
-    p.add_argument("--out", default=os.path.join(HERE, "results_in1k"))
+    p.add_argument("--spectra", default=os.path.join(HERE, "results", "spectra"))
+    p.add_argument("--out", default=os.path.join(HERE, "results"))
     a = p.parse_args()
     plt.rcParams.update({"font.family": "serif", "font.serif": ["CMU Serif", "DejaVu Serif"], "mathtext.fontset": "cm",
                          "axes.unicode_minus": False, "font.size": 14, "axes.titlesize": 15, "legend.fontsize": 12,

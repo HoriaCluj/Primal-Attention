@@ -6,7 +6,7 @@
 # Resubmitting the same command resumes from the last checkpoint; a finished run exits at once.
 #
 # Pass the credit account on the command line: ~/.bashrc sets SBATCH_ACCOUNT, which overrides #SBATCH --account.
-#   cd analysis/imagenet_eta_ablation/jobs
+#   cd analysis/imagenet1k_eta_ablation/jobs
 #   sbatch --account=<credit account> --export=ALL,MODEL=deit train_in1k.slurm
 #   sbatch --account=<credit account> --export=ALL,MODEL=primal,ETA=0.05 train_in1k.slurm
 #   sbatch --account=<credit account> --export=ALL,MODEL=primal,ETA=0.5 train_in1k.slurm
@@ -22,7 +22,7 @@
 #SBATCH --job-name=train_in1k
 #SBATCH --output=%x_%j.out
 set -euo pipefail
-source "${SLURM_SUBMIT_DIR}/common.sh"
+source "${SLURM_SUBMIT_DIR}/../../imagenet100_eta_ablation/jobs/common.sh"
 : "${MODEL:?pass MODEL=deit or MODEL=primal with --export=ALL,MODEL=...}"
 SEED="${SEED:-0}"
 activate_env

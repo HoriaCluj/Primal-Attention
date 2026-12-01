@@ -5,7 +5,7 @@
 # About 150,000 credits per wall-hour, charged for time used. The Primal.+ eta=0.05 run took 1 h 40 min
 # (job 62653792, 250,316 credits); DeiT-S is slightly cheaper per step. --time=4h is a safety limit.
 #
-#   cd analysis/imagenet_eta_ablation/jobs && sbatch --export=ALL,SEED=0 train_deit.slurm
+#   cd analysis/imagenet100_eta_ablation/jobs && sbatch --export=ALL,SEED=0 train_deit.slurm
 #
 #SBATCH --clusters=wice
 #SBATCH --partition=gpu_h100

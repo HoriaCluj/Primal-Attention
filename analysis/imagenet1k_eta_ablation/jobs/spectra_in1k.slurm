@@ -3,7 +3,7 @@
 # 1,000 ImageNet-1K val images (the first file of each class), as spectra.slurm does for ImageNet-100.
 # Evaluation only, 1 H100 (about 37,500 credits per hour); the ImageNet-100 version took 34 min.
 # Pass the credit account on the command line (~/.bashrc sets SBATCH_ACCOUNT):
-#   cd analysis/imagenet_eta_ablation/jobs && sbatch --account=<credit account> --export=ALL spectra_in1k.slurm
+#   cd analysis/imagenet1k_eta_ablation/jobs && sbatch --account=<credit account> --export=ALL spectra_in1k.slurm
 # Runs whose .npz already exists are skipped, so a resubmitted job continues where the last one stopped.
 #
 #SBATCH --clusters=wice
@@ -17,11 +17,11 @@
 #SBATCH --job-name=spectra_in1k
 #SBATCH --output=%x_%j.out
 set -euo pipefail
-source "${SLURM_SUBMIT_DIR}/common.sh"
+source "${SLURM_SUBMIT_DIR}/../../imagenet100_eta_ablation/jobs/common.sh"
 activate_env
 require_data "$IMAGENET1K_DIR"
 
-HERE="$REPO_DIR/analysis/imagenet_eta_ablation"
+HERE="$REPO_DIR/analysis/imagenet100_eta_ablation"
 OUT="$WORK_DIR/spectra_in1k"
 mkdir -p "$OUT" "$SAVE_DIR/spectra_in1k"
 spectra() {   # name model checkpoint

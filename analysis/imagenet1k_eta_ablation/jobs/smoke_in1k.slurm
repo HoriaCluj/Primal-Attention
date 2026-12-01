@@ -4,7 +4,7 @@
 # measures the time per epoch, from which the cost of a 300-epoch run is estimated.
 # About 150,000 credits per wall-hour, charged for time used; expect roughly 15-20 min, i.e. 35-50k per job.
 #
-#   cd analysis/imagenet_eta_ablation/jobs
+#   cd analysis/imagenet1k_eta_ablation/jobs
 #   sbatch --export=ALL,MODEL=deit smoke_in1k.slurm
 #   sbatch --export=ALL,MODEL=primal,ETA=0 smoke_in1k.slurm
 #   sbatch --export=ALL,MODEL=primal,ETA=0.5 smoke_in1k.slurm
@@ -21,7 +21,7 @@
 #SBATCH --job-name=smoke_in1k
 #SBATCH --output=%x_%j.out
 set -euo pipefail
-source "${SLURM_SUBMIT_DIR}/common.sh"
+source "${SLURM_SUBMIT_DIR}/../../imagenet100_eta_ablation/jobs/common.sh"
 : "${MODEL:?pass MODEL=deit or MODEL=primal with --export=ALL,MODEL=...}"
 EPOCHS="${EPOCHS:-2}"
 activate_env

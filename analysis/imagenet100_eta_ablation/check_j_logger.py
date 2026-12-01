@@ -4,7 +4,7 @@
 2. The head- and image-mean of the logger's per-image J equals engine_primal.py's J (before squaring).
 3. The residual G_e, G_r equals autograd's gradient of the per-image J with respect to W_e, W_r.
 
-    /home/horia/envs/primal-cv-local/bin/python analysis/imagenet_eta_ablation/check_j_logger.py
+    /home/horia/envs/primal-cv-local/bin/python analysis/imagenet100_eta_ablation/check_j_logger.py
 """
 import os
 import sys

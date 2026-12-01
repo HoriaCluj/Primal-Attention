@@ -6,7 +6,7 @@
 # 12 layers on the 1,000 fixed images, to compare with the published Figure 1 (pics/heatmap.jpg).
 # The official weights (about 88 MB) are fetched from DEIT_S_URL by torch.hub on first use.
 #
-#   cd analysis/imagenet_eta_ablation/jobs && sbatch --export=ALL deit_official_spectra.slurm
+#   cd analysis/imagenet100_eta_ablation/jobs && sbatch --export=ALL deit_official_spectra.slurm
 #
 #SBATCH --clusters=wice
 #SBATCH --partition=gpu_h100
@@ -35,5 +35,5 @@ torchrun --standalone --nproc_per_node=1 main.py --eval --resume "$DEIT_S_URL" \
     | tee "$OUT/eval.txt"
 
 # (2) Spectra, written to a separate folder so the ImageNet-100 figures are not mixed with it.
-python "$REPO_DIR/analysis/imagenet_eta_ablation/figure1_spectra.py" --model deit_official --checkpoint "$DEIT_S_URL" \
+python "$REPO_DIR/analysis/imagenet100_eta_ablation/figure1_spectra.py" --model deit_official --checkpoint "$DEIT_S_URL" \
     --name deit_official --data-path "$IMAGENET1K_DIR" --images-per-class 1 --out "$WORK_DIR/spectra_in1k"

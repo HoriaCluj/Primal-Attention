@@ -1,6 +1,6 @@
 #!/bin/bash -l
 # Detailed status of the ImageNet-1K runs (train_in1k.slurm). Run on a wICE login node:
-#   bash $VSC_DATA/PrimalAttention/analysis/imagenet_eta_ablation/jobs/status_in1k.sh
+#   bash $VSC_DATA/PrimalAttention/analysis/imagenet1k_eta_ablation/jobs/status_in1k.sh
 # Optional: pass job IDs to check others, e.g.  bash status_in1k.sh 62869857 62869858
 JOBS="${*:-62869857 62869858 62869861}"
 RUNS="/scratch/leuven/398/vsc39861/primal_fig1/runs_in1k"

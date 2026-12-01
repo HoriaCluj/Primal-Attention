@@ -3,7 +3,7 @@
 # Runs the repository's own scripts (PrimalAttention_CV/main_combo.py and main.py) unchanged, on a tiny
 # symlinked ImageNet-100 subset, in the cluster's environment (torch 2.4.1, timm 0.4.12; see jobs/env_setup.sh).
 #
-#   bash analysis/imagenet_eta_ablation/local_test.sh
+#   bash analysis/imagenet100_eta_ablation/local_test.sh
 #
 # Steps: (A) Primal.+ eta=0.05, 2 epochs  (B) resume that run for a 3rd epoch  (C) Primal.+ eta=0, 1 epoch
 #        (D) DeiT-S baseline (main.py), 1 epoch  (E) Primal.+ eta=0.05, 1 epoch, launched with torchrun as on
@@ -31,7 +31,7 @@ trap 'kill $SAMPLER 2>/dev/null || true' EXIT
 # The flags below are the README's ImageNet-100 command; only batch size, epochs and workers are
 # reduced to fit this laptop. Single process, so init_distributed_mode() takes the non-distributed path.
 export J_LOG_IMAGES=16 J_LOG_BATCH=4   # small, for the 2 GB laptop GPU (cluster default: 32 images)
-PRIMAL=("$ROOT/analysis/imagenet_eta_ablation/train_with_j_log.py" main_combo.py --model primal_small_patch16_224 --data-path "$DATA" --data-set IMNET-100
+PRIMAL=("$ROOT/analysis/imagenet100_eta_ablation/train_with_j_log.py" main_combo.py --model primal_small_patch16_224 --data-path "$DATA" --data-set IMNET-100
         --low-rank 96 --rank-multi 10 --num-ksvd-layer 1 --batch-size "$BATCH" --num_workers "$WORKERS" --seed 0)
 
 failed=0
