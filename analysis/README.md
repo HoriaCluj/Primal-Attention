@@ -60,6 +60,53 @@ the Primal.+ models is the Primal kernel.*
 **Caveats:** one seed per setting (seed-to-seed spread on ImageNet-100 is typically a few tenths of a point), ImageNet-100
 rather than the ImageNet-1K of the paper's Figure 1, and final-epoch checkpoints throughout.
 
+## ImageNet-1K results
+
+The same recipe on the full ImageNet-1K (1,281,167 training and 50,000 validation images), one seed per setting, 4× H100.
+There is no η = 0 run. Full write-up: [imagenet1k_eta_ablation/results/README.md](imagenet1k_eta_ablation/results/README.md),
+with slides in `results/report/in1k_report.pdf`.
+
+| Model | η | Final epoch | Best epoch | Paper (Table 7a) |
+|---|---|---|---|---|
+| DeiT-Small/16 | – | **79.92** | 79.95 | 79.8 |
+| Primal.+DeiT-Small/16 | 0.05 (paper's value) | 79.66 | 79.73 | 79.8 |
+| Primal.+DeiT-Small/16 | 0.5 | 79.65 | 79.84 | – |
+
+- **The paper's accuracy reproduces.** All three runs are within 0.15 points of 79.8%. Both Primal.+ runs end 0.27 points
+  *below* DeiT-S, where the paper has them equal. With one seed, that gap is within run-to-run noise.
+- **η makes no difference at this scale** (79.66 against 79.65). On ImageNet-100, accuracy rose with η. Without an η = 0
+  run, we can't tell whether the regularizer helps at all on ImageNet-1K.
+- **Λ collapses completely.** All 576 Λ values (6 heads × s = 96) fall below 10⁻³ by epoch 80, in both runs, and end at
+  about 10⁻⁸. On ImageNet-100, only 29–59 of 96 per head collapsed. From about epoch 20–30, the KKT residual is exactly 1.
+  That is the value Λ = 0 forces, since the gradients reduce to `G_e = −W_r` and `G_r = −W_e`. As on ImageNet-100, `J̄²`
+  reaches about 10⁻⁸ only because the heads' J values (±0.03–0.33) cancel in the mean.
+- **Why Λ collapses.** Λ is not used in the forward pass, so only `η · J²` and weight decay act on it. timm applies AdamW
+  weight decay (0.05) to Λ, because it is a 2-D parameter. Weight decay alone explains part of the decay: the ImageNet-100
+  η = 0 run follows it exactly. With η > 0, Λ shrinks faster than weight decay alone would make it, so the `J²` term also
+  pushes it to 0. A 10× larger η barely changes the trajectory.
+- **The spectrum: no sharpening relative to DeiT-S on ImageNet-1K.** DeiT-S's own last layer is already very concentrated
+  here: effective rank 5.7, and 90% of the singular-value mass in 7 values. On ImageNet-100 it was 21.8 and 35 values. The
+  Primal kernel K is similar, not sharper: effective rank 6.6 (η = 0.05) and 4.9 (η = 0.5). Layers 0–9 match DeiT-S, and
+  our DeiT-S matches the official weights. Layer 10, the input to the Primal layer, is *flatter* in Primal.+: effective rank
+  17–19 against 9.5. So the paper's Figure 1 claim that Primal.+ has a sharper last-layer spectrum than DeiT-S does not
+  reproduce with these checkpoints.
+
+![ImageNet-1K per-layer spectra](imagenet1k_eta_ablation/results/figures/per_layer_c.png)
+
+*Normalized cumulative singular value per layer on 1,000 ImageNet-1K validation images (first file per class), mean over
+images and heads. Includes the official DeiT-S weights as a reference.*
+
+![Λ against weight decay](imagenet1k_eta_ablation/results/figures/lambda_weight_decay.png)
+
+*Left: largest |λ| relative to its initial value, against the cumulative weight-decay exposure x; the grey line is the
+decay that AdamW weight decay alone would produce. Right: the extra shrinkage beyond weight decay, per epoch. The
+ImageNet-100 runs (orange) stay close to weight decay alone. The ImageNet-1K runs (blue) drop by another 10⁻⁴–10⁻⁵
+between epochs 60 and 72, and only follow weight decay after that.*
+
+**Caveats:** one seed per setting, no η = 0 run, final-epoch checkpoints, s = 96 > p = 64 as in the repository's launch
+command. The ImageNet-1K code is in [imagenet1k_eta_ablation/](imagenet1k_eta_ablation/). It reuses `figure1_spectra.py`,
+`figure1_plots.py`, `train_with_j_log.py` and `jobs/common.sh` from `imagenet100_eta_ablation/`.
+
 ## What is in `imagenet100_eta_ablation/`
 
 | File | Purpose |
